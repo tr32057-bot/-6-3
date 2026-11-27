@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="E-Portfolio แฟ้มสะสมผลงานออนไลน์สำหรับครูผู้สอนด้านเทคโนโลยีและการเขียนโปรแกรม">
+  <title>E-Portfolio | แฟ้มสะสมผลงาน</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
+    :root{--navy:#8d356c;--blue:#d45a9c;--sky:#fff0f7;--pink:#f4d9ec;--ink:#493244;--muted:#887487;--white:#fff;--line:#f1dfeb;--shadow:0 16px 45px rgba(173,83,139,.13)}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;font-family:'Prompt',sans-serif;color:var(--ink);background:#f8fbff;line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,232,246,.8)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-family:'Kanit',sans-serif;font-weight:600;color:var(--navy);font-size:1.18rem}
+    .brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#d45a9c,#f3b8d7);display:grid;place-items:center;color:white;font-size:1.2rem;box-shadow:0 7px 18px #e9a7cc55}
+    .nav-links{display:flex;align-items:center;gap:27px;font-size:.91rem;color:#52657d}
+    .nav-links a:hover,.nav-links a.active{color:var(--blue)}
+    .github{padding:9px 17px;border-radius:999px;background:var(--navy);color:white!important;font-size:.88rem;transition:.2s}
+    .github:hover{background:var(--blue);transform:translateY(-2px)}
+    .menu-btn{display:none;border:0;background:var(--sky);color:var(--navy);border-radius:10px;padding:8px 12px}
+    .hero{padding:78px 0 66px;overflow:hidden;position:relative;background:radial-gradient(circle at 85% 15%,#f8e8f4 0,transparent 28%),radial-gradient(circle at 5% 5%,#fce2f0 0,transparent 34%),#f8fbff}
+    .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:48px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid #f2d3e5;border-radius:999px;background:#fff;color:var(--blue);font-size:.82rem}
+    h1,h2,h3{font-family:'Kanit',sans-serif;line-height:1.25}
+    h1{font-size:clamp(2.3rem,5vw,4rem);color:var(--navy);margin:19px 0 12px}
+    h1 span{background:linear-gradient(90deg,#d45a9c,#c16cae);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:var(--muted);max-width:590px;margin:0 0 25px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:500;border:1px solid transparent;transition:.2s}
+    .btn-primary{background:linear-gradient(110deg,#d45a9c,#e58ab9);color:#fff;box-shadow:0 9px 22px #d45a9c33}
+    .btn-outline{border-color:#efcadd;background:white;color:var(--navy)}
+    .btn:hover{transform:translateY(-3px)}
+    .hero-card{position:relative;background:#fff;padding:25px;border-radius:27px;box-shadow:var(--shadow);border:1px solid #e9f0f8;transform:rotate(1.5deg)}
+    .profile-top{display:flex;align-items:center;gap:15px}
+    .avatar{width:82px;height:82px;border-radius:23px;background:linear-gradient(135deg,#d9eaff,#f7e1f0);display:grid;place-items:center;font-size:2.2rem}
+    .profile-top h3{margin:0;color:var(--navy);font-size:1.25rem}
+    .profile-top p{margin:2px 0 0;font-size:.85rem}
+    .profile-line{height:1px;background:var(--line);margin:21px 0}
+    .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+    .mini-stats strong{display:block;color:var(--blue);font:600 1.35rem 'Kanit'}
+    .mini-stats span{font-size:.75rem;color:var(--muted)}
+    .float-note{position:absolute;right:-18px;bottom:25px;background:white;padding:11px 15px;border-radius:13px;box-shadow:var(--shadow);font-size:.8rem;color:var(--navy)}
+    section{padding:78px 0}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 38px}
+    .section-tag{color:#b05b9d;font-size:.82rem;font-weight:500;letter-spacing:.5px}
+    .section-head h2{font-size:2.15rem;color:var(--navy);margin:7px 0 9px}
+    .section-head p{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:stretch}
+    .about-visual{border-radius:24px;background:linear-gradient(145deg,#f9ddec,#f9e8f4);min-height:300px;display:grid;place-items:center;font-size:5rem}
+    .panel{background:white;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 8px 28px rgba(37,77,120,.05)}
+    .panel h3{margin:0 0 10px;color:var(--navy);font-size:1.35rem}
+    .panel p{color:var(--muted);margin:0 0 16px}
+    .chips{display:flex;gap:9px;flex-wrap:wrap}
+    .chip{padding:6px 12px;border-radius:999px;background:#fff0f7;color:#b34b86;font-size:.8rem}
+    .soft{background:#f0f6ff}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .work-card,.activity-card{background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 8px 25px rgba(35,75,120,.05);transition:.25s}
+    .work-card:hover,.activity-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .work-art{height:165px;display:grid;place-items:center;font-size:3.2rem;background:linear-gradient(135deg,#f9ddec,#f6e5f2)}
+    .work-card:nth-child(2) .work-art{background:linear-gradient(135deg,#e0f5f1,#e4eaff)}
+    .work-card:nth-child(3) .work-art{background:linear-gradient(135deg,#fff0dc,#f5e4f3)}
+    .card-body{padding:20px}
+    .card-body h3{font-size:1.12rem;color:var(--navy);margin:0 0 7px}
+    .card-body p{font-size:.88rem;color:var(--muted);margin:0 0 14px}
+    .card-link{font-size:.85rem;color:var(--blue);font-weight:500}
+    .activity-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .activity-card{padding:20px;display:flex;gap:15px;align-items:flex-start}
+    .activity-icon{width:47px;height:47px;flex:0 0 47px;border-radius:14px;background:#fff0f7;display:grid;place-items:center;font-size:1.35rem}
+    .activity-card h3{margin:0 0 5px;color:var(--navy);font-size:1.05rem}
+    .activity-card p{margin:0;color:var(--muted);font-size:.86rem}
+    .contact-box{background:linear-gradient(115deg,#1e4777,#d45a9c);color:white;border-radius:27px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .contact-box h2{font-size:1.8rem;margin:0 0 8px}
+    .contact-box p{margin:0;color:#dceaff}
+    .contact-box .btn{background:white;color:var(--navy);white-space:nowrap}
+    footer{padding:26px 0;color:#8190a3;font-size:.82rem;text-align:center}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+    .reveal.show{opacity:1;transform:none}
+    @media(max-width:800px){
+      .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:18px 5%;box-shadow:0 12px 20px #183b6615;flex-direction:column;align-items:stretch;gap:14px}
+      .nav-links.open{display:flex}.menu-btn{display:block}
+      .hero-grid,.about-grid{grid-template-columns:1fr}.hero{padding:55px 0}.hero-card{max-width:500px;margin:0 auto}
+      .cards{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:560px){
+      section{padding:58px 0}.cards,.activity-list{grid-template-columns:1fr}
+      .section-head h2{font-size:1.8rem}.contact-box{padding:27px;align-items:flex-start;flex-direction:column}
+      .hero-card{padding:20px}.float-note{right:-5px}.about-visual{min-height:210px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home"><span class="brand-mark">✦</span><span>My E-Portfolio</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">หน้าแรก</a>
+        <a href="#about">แนะนำตัว</a>
+        <a href="#works">ผลงาน</a>
+        <a href="#activities">กิจกรรม</a>
+        <a href="#contact">ติดต่อ</a>
+        <a class="github" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">✧ แฟ้มสะสมผลงานออนไลน์</span>
+          <h1>ก้าวสู่เส้นทาง<br><span>นักเทคนิคการแพทย์</span></h1>
+          <p>ยินดีต้อนรับสู่แฟ้มสะสมผลงานของ น.ส.นารีวรรณ รักชาติ ผู้มีความสนใจด้านวิทยาศาสตร์สุขภาพและเทคนิคการแพทย์ รวบรวมประวัติ ผลงาน และประสบการณ์การเรียนรู้ เพื่อแสดงถึงความมุ่งมั่นในการศึกษาต่อ</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#works">ชมผลงานของฉัน <span>→</span></a>
+            <a class="btn btn-outline" href="#about">รู้จักฉันเพิ่มเติม</a>
+          </div>
+        </div>
+        <div class="hero-card reveal">
+          <div class="profile-top">
+            <div class="avatar">🎀</div>
+            <div><h3>น.ส.นารีวรรณ รักชาติ</h3><p>ผู้สมัครเข้าศึกษา คณะสหเวชศาสตร์</p></div>
+          </div>
+          <div class="profile-line"></div>
+          <div class="mini-stats">
+            <div><strong>08+</strong><span>ผลงาน</span></div>
+            <div><strong>12+</strong><span>กิจกรรม</span></div>
+            <div><strong>05</strong><span>ทักษะหลัก</span></div>
+          </div>
+          <div class="float-note">💡 Learn • Create • Inspire</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal"><span class="section-tag">ABOUT ME</span><h2>แนะนำตัว</h2><p>ทำความรู้จักผู้จัดทำและแนวทางการเรียนรู้ของฉัน</p></div>
+        <div class="about-grid">
+          <div class="about-visual reveal">🧬</div>
+          <div class="panel reveal">
+            <h3>สวัสดีครับ/ค่ะ ยินดีที่ได้รู้จัก</h3>
+            <p>ฉันเป็นนักเรียนที่สนใจด้านวิทยาศาสตร์ โดยเฉพาะชีววิทยาของมนุษย์และกระบวนการทำงานของร่างกาย มีความตั้งใจที่จะศึกษาต่อในคณะสหเวชศาสตร์ สาขาเทคนิคการแพทย์</p>
+            <p>มหาวิทยาลัยที่มุ่งหวัง: จุฬาลงกรณ์มหาวิทยาลัย<br>คณะ: สหเวชศาสตร์<br>สาขา: เทคนิคการแพทย์</p>
+            <div class="chips"><span class="chip">ชีววิทยา</span><span class="chip">วิทยาศาสตร์สุขภาพ</span><span class="chip">การทดลองทางห้องปฏิบัติการ</span><span class="chip">เทคนิคการแพทย์</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="works">
+      <div class="container">
+        <div class="section-head reveal"><span class="section-tag">MY PORTFOLIO</span><h2>ผลงานของฉัน</h2><p>รวบรวมผลงานและประสบการณ์ที่สะท้อนความสนใจด้านวิทยาศาสตร์และสุขภาพ</p></div>
+        <div class="cards">
+          <article class="work-card reveal"><div class="work-art">💻</div><div class="card-body"><h3>กิจกรรมปฏิบัติการทางชีววิทยา</h3><p>เรียนรู้โครงสร้างและระบบการทำงานของสิ่งมีชีวิตผ่านกิจกรรมและการทดลอง</p><a class="card-link" href="https://github.com/" target="_blank" rel="noopener">ดูรายละเอียดบน GitHub ↗</a></div></article>
+          <article class="work-card reveal"><div class="work-art">🤖</div><div class="card-body"><h3>ประสบการณ์ด้านวิทยาศาสตร์</h3><p>ฝึกทักษะการสังเกต วิเคราะห์ผล และเชื่อมโยงความรู้ทางวิทยาศาสตร์</p><a class="card-link" href="https://github.com/" target="_blank" rel="noopener">ดูรายละเอียดบน GitHub ↗</a></div></article>
+          <article class="work-card reveal"><div class="work-art">📱</div><div class="card-body"><h3>กิจกรรมด้านวิทยาศาสตร์สุขภาพ</h3><p>เรียนรู้พื้นฐานด้านสุขภาพและบทบาทของวิทยาศาสตร์ในงานทางการแพทย์</p><a class="card-link" href="https://github.com/" target="_blank" rel="noopener">ดูรายละเอียดบน GitHub ↗</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="activities">
+      <div class="container">
+        <div class="section-head reveal"><span class="section-tag">ACTIVITIES</span><h2>กิจกรรมและประสบการณ์</h2><p>ประสบการณ์การเรียนรู้ที่ช่วยพัฒนาความรู้และทักษะด้านวิทยาศาสตร์</p></div>
+        <div class="activity-list">
+          <article class="activity-card reveal"><div class="activity-icon">🎤</div><div><h3>กิจกรรมด้านวิทยาศาสตร์และสุขภาพ</h3><p>เปิดโอกาสให้เรียนรู้ความรู้ใหม่ ๆ และสำรวจความสนใจในสายวิทยาศาสตร์สุขภาพ</p></div></article>
+          <article class="activity-card reveal"><div class="activity-icon">🧩</div><div><h3>การทดลองทางห้องปฏิบัติการ</h3><p>ฝึกการสังเกต การใช้เครื่องมือ และการสรุปผลจากการทดลอง</p></div></article>
+          <article class="activity-card reveal"><div class="activity-icon">👥</div><div><h3>การทำงานเป็นทีม</h3><p>ฝึกความรับผิดชอบ การสื่อสาร และการร่วมมือกับผู้อื่น</p></div></article>
+          <article class="activity-card reveal"><div class="activity-icon">🌱</div><div><h3>การพัฒนาความรู้ด้านเทคนิคการแพทย์</h3><p>มุ่งมั่นศึกษาความรู้เกี่ยวกับร่างกายมนุษย์และศาสตร์ทางห้องปฏิบัติการทางการแพทย์</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div><h2>มาร่วมแลกเปลี่ยนเรียนรู้กัน</h2><p>จุฬาลงกรณ์มหาวิทยาลัย · คณะสหเวชศาสตร์ · สาขาเทคนิคการแพทย์</p></div>
+          <a class="btn" href="mailto:your.email@example.com">✉ ติดต่อผ่านอีเมล</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> E-Portfolio · น.ส.นารีวรรณ รักชาติ</div></footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const opened = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(opened));
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const sections = document.querySelectorAll('main section[id]');
+    const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
+    window.addEventListener('scroll', () => {
+      let current = 'home';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 130) current = section.id;
+      });
+      navItems.forEach(item => item.classList.toggle('active', item.getAttribute('href') === '#' + current));
+    });
+  </script>
+</body>
+</html>
